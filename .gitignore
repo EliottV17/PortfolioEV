@@ -24,3 +24,6 @@ pnpm-debug.log*
 # Local Pi / CodeGraph runtime state (at any project depth)
 .atl/
 .codegraph/
+
+# Local ODD feature logbooks (root only)
+/odd/
