@@ -5,34 +5,21 @@ skills:
     groups:
       - name: Technologies
         items:
+          - Go
           - TypeScript
           - Python
-          - JavaScript
           - SQL
-          - Go
   - category:
       en: Backend
       es: Backend
     groups:
       - name: Technologies
         items:
-          - Node.js
-          - FastAPI
-          - NestJS
-          - Express
+          - Fiber
+          - sqlx
           - REST APIs
-          - OpenAPI
-          - Pydantic
-  - category:
-      en: Applied AI
-      es: IA Aplicada
-    groups:
-      - name: Technologies
-        items:
-          - OpenRouter & LLMs APIs
-          - Structured Outputs
-          - Asynchronous Pipelines
-          - Human-in-the-Loop (HITL)
+          - Node.js (NestJS)
+          - FastAPI
   - category:
       en: Frontend
       es: Frontend
@@ -42,48 +29,30 @@ skills:
           - React
           - Next.js
           - Tailwind CSS
-          - shadcn/ui
   - category:
-      en: Databases
-      es: Bases de datos
+      en: Data
+      es: Datos
     groups:
       - name: Technologies
         items:
           - PostgreSQL
-          - Redis (Streams & Cache)
-          - MongoDB
-          - asyncpg
+          - Redis
   - category:
-      en: Infrastructure
-      es: Infraestructura
+      en: DevOps
+      es: DevOps
     groups:
       - name: Technologies
         items:
           - Docker
-          - Docker Compose
-          - AWS EC2
-          - Caddy
-          - Linux
           - GitHub Actions
-          - uv
+          - AWS
+          - Linux
   - category:
       en: Testing
       es: Pruebas
     groups:
       - name: Technologies
         items:
-          - Pytest
-          - Jest
-          - Testcontainers
           - Go testing
-  - category:
-      en: Engineering
-      es: Ingeniería
-    groups:
-      - name: Applied practices
-        items:
-          - JWT
-          - Rate limiting
-          - SSRF mitigation
-          - Bounded concurrency
-          - Untrusted input boundary
+          - Jest
+          - Pytest
