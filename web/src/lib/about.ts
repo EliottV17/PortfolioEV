@@ -8,7 +8,6 @@ interface LocalizedProfile {
   role: string;
   bio: string;
   location: string;
-  status: string;
 }
 
 interface AboutContent {

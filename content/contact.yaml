@@ -12,11 +12,9 @@ content:
   en:
     copy: "Building a team, working on an interesting system, or have a project in mind? Let's talk."
     location: "Lima, Peru (UTC-5)"
-    status: Seeking opportunities
   es:
     copy: "¿Estás formando un equipo, trabajando en un sistema interesante o tienes un proyecto en mente? Hablemos."
     location: "Lima, Perú (UTC-5)"
-    status: En búsqueda de oportunidades
 resumes:
   en:
     path: /Eliott_Velarde_FullStack_Engineer_Resume.pdf
