@@ -25,5 +25,5 @@ pnpm-debug.log*
 .atl/
 .codegraph/
 
-# Local ODD feature logbooks (root only)
-/odd/
+# Local ODD feature logbooks (any depth)
+odd/
