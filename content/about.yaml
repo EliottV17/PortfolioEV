@@ -3,13 +3,11 @@ profile:
   content:
     en:
       eyebrow: "// hello, i'm"
-      role: "Software Engineer | Full Stack (TypeScript, Python & React/Next.js)"
-      bio: "Software Engineer with a strong backend focus: building REST APIs, asynchronous services, and Applied AI integrations with TypeScript, Node.js, Python (FastAPI), and PostgreSQL, alongside modern frontend interfaces with React and Next.js. Open to backend and full-stack opportunities."
+      role: "Software Engineer | Full Stack (Go & React)"
+      bio: "Software Engineer focused on Go and React. I build fast, reliable REST APIs with Go and Fiber on top of PostgreSQL, and modern, responsive interfaces with React, owning features end to end, from the database to the UI. TypeScript and Python round out my toolkit whenever a project calls for them."
       location: "⌁ Lima, Peru"
-      status: "◷ seeking opportunities"
     es:
       eyebrow: "// hola, soy"
-      role: "Desarrollador Full Stack | TypeScript, Go y React/Next.js"
-      bio: "Desarrollador Full Stack con fuerte enfoque en backend: construyo APIs REST, servicios asíncronos e integraciones de IA con TypeScript, Node.js, Python (FastAPI) y PostgreSQL, además de interfaces modernas con React y Next.js. Abierto a oportunidades de backend y desarrollo full stack."
+      role: "Software Engineer | Full Stack (Go y React)"
+      bio: "Software Engineer enfocado en Go y React. Construyo APIs REST rápidas y confiables con Go y Fiber sobre PostgreSQL, e interfaces modernas y responsivas con React, llevando cada funcionalidad de punta a punta, desde la base de datos hasta la interfaz. TypeScript y Python complementan mi stack cuando el proyecto lo requiere."
       location: "⌁ Lima, Perú"
-      status: "◷ en búsqueda de oportunidades"

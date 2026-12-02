@@ -2,9 +2,9 @@ export const defaultLang = 'en';
 
 export const ui = {
   en: {
-    'page.title': 'Eliott Velarde — Software Developer',
+    'page.title': 'Eliott Velarde — Software Engineer',
     'page.description':
-      "Eliott Velarde's Portfolio. Software Developer focused on APIs, backend systems, system design, and software architecture.",
+      "Eliott Velarde's Portfolio. Full Stack Software Engineer building fast, reliable REST APIs with Go and Fiber and modern interfaces with React.",
     'nav.about': 'about',
     'nav.experience': 'experience',
     'nav.projects': 'projects',
@@ -45,9 +45,9 @@ export const ui = {
     'contact.cvEsDownload': 'download ↓',
   },
   es: {
-    'page.title': 'Eliott Velarde — Desarrollador de Software',
+    'page.title': 'Eliott Velarde — Software Engineer',
     'page.description':
-      'Portafolio de Eliott Velarde. Software Developer enfocado en APIs, sistemas backend, diseño de sistemas y arquitectura de software',
+      'Portafolio de Eliott Velarde. Software Engineer full stack que construye APIs REST rápidas y confiables con Go y Fiber e interfaces modernas con React.',
     'nav.about': 'sobre mí',
     'nav.experience': 'experiencia',
     'nav.projects': 'proyectos',

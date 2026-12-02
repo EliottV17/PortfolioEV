@@ -12,7 +12,6 @@ interface ContactSocial {
 interface LocalizedContact {
   copy: string;
   location: string;
-  status: string;
 }
 
 interface Resume {

@@ -6,15 +6,14 @@ projects:
       video: https://youtu.be/0To4e1rmMRM
       web: https://sentinel.eliottvelarde.com/status
     stack:
+      - Go
       - TypeScript
       - NestJS
-      - Go
       - PostgreSQL
       - React
-      - Docker
-      - AWS EC2
+      - AWS
     color: red
-    techIcon: ts
+    techIcon: go
     diagram: |1
      
             ┌────────────────────────┐
@@ -69,47 +68,36 @@ projects:
     links: 
       github: https://github.com/EliottV17/IntelDigest
     stack:
-      - Python
-      - FastAPI
-      - Pydantic V2
-      - PostgreSQL
-      - asyncpg
+      - Go
+      - net/http
       - Redis Streams
-      - aiohttp
-      - OpenRouter
-      - Next.js
-      - Docker
+      - PostgreSQL
     color: blue
-    techIcon: py
-    filename: inteldigest.py
+    techIcon: go
+    filename: inteldigest.go
     content:
       en:
-        detail: 'Asynchronous web article technical digest generator. A FastAPI service ingests URLs with HTTP 202 Accepted and enqueues jobs in Redis Streams. A background worker scrapes content with SSRF-safe networking and leverages OpenRouter to generate structured digests enforced by strict Pydantic JSON schemas, persisting atomic state transitions in PostgreSQL.'
+        detail: 'Asynchronous technical-article digest pipeline written in Go. A standard-library net/http API accepts URLs, persists jobs in PostgreSQL, and publishes them to Redis Streams without scraping inside the request. An independent Go worker pool consumes the stream, atomically claims each job, and fetches the article through an SSRF-safe network layer. AI-generated digests and a Next.js frontend are the next milestones.'
         highlights:
-          - 'Asynchronous task queue: decoupled HTTP ingestion from background processing using Redis Streams consumer groups'
-          - 'Defensive web scraping: custom aiohttp connector coupling DNS resolution to IP pinning against IANA/RFC 6890 ranges'
-          - 'Applied AI & Structured Outputs: enforced JSON Schema contracts via Pydantic for LLM responses and atomic state transitions in PostgreSQL'
+          - 'Decoupled API and worker: two independent Go processes communicating through Redis Streams consumer groups, with PostgreSQL as the source of truth for job state'
+          - 'Bounded Go worker pool: goroutines coordinated with channels and sync primitives, atomic job claims, and graceful shutdown'
+          - 'SSRF-safe scraping: custom dialer that resolves and validates every address before connecting, blocking private, loopback, and cloud metadata targets'
       es:
-        detail: 'Motor asíncrono de ingesta y análisis técnico de artículos web. Un servicio en FastAPI recibe URLs con HTTP 202 Accepted y encola trabajos en Redis Streams. Un worker en segundo plano extrae contenido con validaciones de red contra SSRF y utiliza OpenRouter para generar resúmenes con esquemas estrictos validados por Pydantic, persistiendo transiciones de estado atómicas en PostgreSQL.'
+        detail: 'Pipeline asíncrono en Go para generar resúmenes técnicos de artículos web. Una API con net/http de la librería estándar recibe URLs, persiste los trabajos en PostgreSQL y los publica en Redis Streams sin hacer scraping dentro de la petición. Un pool de workers en Go, independiente de la API, consume el stream, reclama cada trabajo de forma atómica y descarga el artículo mediante una capa de red protegida contra SSRF. Los resúmenes generados con IA y el frontend en Next.js son los próximos hitos.'
         highlights:
-          - 'Cola de tareas asíncrona: desacoplamiento de la ingesta HTTP y el procesamiento en background mediante grupos de consumidores en Redis Streams'
-          - 'Scraping web defensivo: conector aiohttp personalizado con resolución DNS e IP pinning acoplado contra rangos IANA/RFC 6890'
-          - 'IA Aplicada y Structured Outputs: contratos gobernados por JSON Schema con Pydantic para respuestas de LLM y transiciones de estado atómicas en PostgreSQL'
+          - 'API y worker desacoplados: dos procesos independientes en Go comunicados mediante grupos de consumidores en Redis Streams, con PostgreSQL como fuente de verdad del estado de cada trabajo'
+          - 'Pool de workers acotado en Go: goroutines coordinadas con canales y primitivas de sincronización, reclamo atómico de trabajos y apagado ordenado'
+          - 'Scraping protegido contra SSRF: dialer propio que resuelve y valida cada dirección antes de conectar, bloqueando IPs privadas, loopback y endpoints de metadatos en la nube'
   - id: tenantInbox
     name: TenantInbox
     links:
       github: https://github.com/EliottV17/TenantInbox
       web: https://tenant-inbox-ten.vercel.app/inbox
     stack:
-      - Next.js (App Router)
+      - Next.js
       - TypeScript
       - Convex
-      - OpenRouter (GLM-5.3-flash)
-      - Zod 4
-      - Tailwind CSS v4
-      - shadcn/ui
-      - Bun
-      - Vitest
+      - OpenRouter
     color: green
     techIcon: ts
     filename: tenantinbox.ts
@@ -185,10 +173,8 @@ projects:
     links:
       github: https://github.com/EliottV17/Gym-Buddy-App
     stack:
-      - TypeScript
       - NestJS
-      - Postgres
-      - TypeORM
+      - PostgreSQL
       - PostGIS
       - JWT
     color: blue
