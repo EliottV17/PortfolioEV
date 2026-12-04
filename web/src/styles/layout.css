@@ -3,7 +3,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: radial-gradient(circle at 50% 0%, #181616 0%, #090808 66%);
+  background: var(--background);
 }
 
 .terminal-window {
@@ -11,108 +11,476 @@
   height: 100dvh;
   min-height: 100dvh;
   overflow: hidden;
-  border: 1px solid var(--color-border);
-  border-radius: 8px;
   background: var(--surface-terminal);
-  box-shadow:
-    0 24px 80px #0008,
-    0 0 0 1px #000;
   display: flex;
   flex-direction: column;
 }
 
-.workspace {
+/* Editor: file explorer on the left, one buffer on the right. */
+.editor {
   flex: 1;
   min-height: 0;
   display: grid;
-  grid-template-columns: 1.4fr 1fr 1fr;
-  grid-template-rows: 1.3fr 1fr;
+  grid-template-columns: 280px minmax(0, 1fr);
 }
 
-.pane {
-  position: relative;
-  min-width: 0;
+/* File explorer (neo-tree) */
+.file-tree {
   min-height: 0;
-  overflow: hidden;
-  border-right: 1px solid var(--color-border);
-  border-bottom: 1px solid var(--color-border);
-  transition:
-    box-shadow 120ms ease,
-    background-color 120ms ease;
-}
-
-.pane-heading {
-  height: 36px;
-  padding: 0 16px;
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  font-size: 13px;
-  color: var(--bright);
-  text-transform: lowercase;
-  letter-spacing: 0.03em;
-  border-bottom: 1px solid var(--color-border);
-  transition: color 120ms ease;
-}
-
-.pane-number,
-.pane-mark {
-  color: var(--color-muted);
-}
-
-.pane-mark {
-  margin-left: auto;
-}
-
-/* Posicionamiento en el Grid */
-.pane-about {
-  grid-column: 1;
-  grid-row: 1;
-}
-
-.pane-experience {
-  grid-column: 2;
-  grid-row: 1;
   display: flex;
   flex-direction: column;
+  padding: 10px 0 0;
+  background: var(--background);
+  border-right: 1px solid var(--color-border);
+  font-size: 13px;
+  line-height: 26px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
 }
 
-.pane-experience > .pane-heading {
+.tree-root {
+  margin: 0;
+  padding: 0 16px 6px;
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+}
+
+.tree-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tree-node {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 16px 0 32px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  transition:
+    background-color 120ms ease,
+    color 120ms ease;
+}
+
+.tree-children .tree-node {
+  padding-left: 48px;
+  position: relative;
+}
+
+.tree-children .tree-node::before {
+  content: '│';
+  position: absolute;
+  left: 34px;
+  color: var(--color-border);
+}
+
+.tree-children li:last-child .tree-node::before {
+  content: '└';
+}
+
+.tree-node:hover {
+  background: var(--hover-overlay);
+  color: var(--bright);
+}
+
+.tree-node:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: -1px;
+}
+
+.tree-node[aria-current='page'] {
+  background: var(--card);
+  color: var(--bright);
+  box-shadow: inset 2px 0 0 var(--yellow);
+}
+
+.tree-node.ext-go {
+  color: var(--blue);
+}
+
+.tree-node.ext-ts {
+  color: var(--accent);
+}
+
+.tree-node.ext-pdf {
+  color: var(--green);
+}
+
+.tree-node.ext-go[aria-current='page'],
+.tree-node.ext-ts[aria-current='page'] {
+  color: var(--bright);
+}
+
+/* Filetype icon, like nvim-web-devicons: keeps its color when selected. */
+.tree-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 14px;
   flex-shrink: 0;
 }
 
-.pane-projects {
-  grid-column: 3;
-  grid-row: 1;
+.tree-icon svg {
+  width: 100%;
+  height: 100%;
 }
 
-.pane-skills {
-  grid-column: 1 / 3;
-  grid-row: 2;
+.tree-icon.icon-go {
+  color: var(--blue);
 }
 
-.pane-contact {
-  grid-column: 3;
-  grid-row: 2;
-  border-right: 0;
-  border-bottom: 0;
+.tree-icon.icon-ts {
+  color: var(--accent);
 }
 
-@media (min-width: 1441px) {
-  .workspace {
-    grid-template-rows: 1.4fr 1fr;
-  }
+.tree-icon.icon-md {
+  color: var(--text-secondary);
+}
 
-  .pane-about {
-    display: flex;
-    flex-direction: column;
-  }
+.tree-icon.icon-dir {
+  color: var(--blue);
+}
 
-  .pane-about > .pane-heading {
-    flex-shrink: 0;
-  }
+.tree-icon.icon-pdf {
+  color: var(--red);
+}
 
-  .pane-skills {
-    border-bottom: 0;
+.tree-dir {
+  position: relative;
+}
+
+.tree-dir-name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 16px;
+  color: var(--yellow);
+}
+
+.tree-chevron {
+  width: 16px;
+  margin-right: -8px;
+  color: var(--muted);
+}
+
+.tree-count {
+  position: absolute;
+  top: 0;
+  right: 16px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.tree-meta {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.tree-hint {
+  margin: auto 0 0;
+  padding: 12px 16px;
+  border-top: 1px solid var(--color-border);
+  color: var(--muted);
+  font-size: 11.5px;
+  line-height: 1.7;
+}
+
+.tree-hint kbd {
+  color: var(--text-secondary);
+  font-family: inherit;
+}
+
+/* Buffer */
+.buffer {
+  min-width: 0;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: 30px minmax(0, 1fr);
+}
+
+.winbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 0 20px;
+  border-bottom: 1px solid var(--color-border);
+  color: var(--muted);
+  font-size: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.winbar b {
+  color: var(--foreground);
+  font-weight: 500;
+}
+
+.buffer-body {
+  min-height: 0;
+  overflow-y: auto;
+  outline: none;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+/* With JavaScript only the active buffer shows; without it, all stack. */
+.js .view:not(.is-active) {
+  display: none;
+}
+
+/* Status Bar */
+.status-bar {
+  display: flex;
+  flex-shrink: 0;
+  width: 100%;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 10002;
+  align-items: center;
+  height: 20px;
+  padding: 0 12px;
+  color: var(--color-muted);
+  background: var(--surface-terminal);
+  font-size: 10px;
+  line-height: 20px;
+  border: none;
+  overflow: hidden;
+  white-space: nowrap;
+  user-select: none;
+  box-sizing: border-box;
+}
+
+.status-normal {
+  display: inline-flex;
+  align-items: center;
+  align-self: stretch;
+  background-color: var(--yellow);
+  color: var(--background);
+  font-size: 11px;
+  font-weight: 900;
+  padding: 0 12px 0 10px;
+  margin-left: -12px;
+  clip-path: polygon(
+    0 0,
+    calc(100% - 6px) 0,
+    100% 50%,
+    calc(100% - 6px) 100%,
+    0 100%
+  );
+  user-select: none;
+  z-index: 2;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.status-normal.mode-insert {
+  background-color: var(--green);
+  color: var(--background);
+}
+
+.status-branch {
+  display: inline-flex;
+  align-items: center;
+  align-self: stretch;
+  gap: 4px;
+  background-color: var(--background);
+  color: var(--yellow);
+  font-weight: 700;
+  padding: 0 12px 0 14px;
+  margin-left: -6px;
+  clip-path: polygon(
+    0 0,
+    calc(100% - 6px) 0,
+    100% 50%,
+    calc(100% - 6px) 100%,
+    0 100%
+  );
+  user-select: none;
+  z-index: 1;
+}
+
+.branch-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  font-size: 13px;
+  line-height: 1;
+}
+
+.branch-icon svg {
+  display: block;
+}
+
+.branch-name {
+  font-size: 10.5px;
+  font-weight: 700;
+}
+
+.status-buffer {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-left: 10px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.02em;
+}
+
+.status-right {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  align-self: stretch;
+  height: 100%;
+}
+
+.status-lang {
+  display: inline-flex;
+  align-items: center;
+  align-self: stretch;
+  gap: 4px;
+  background-color: var(--background);
+  color: var(--yellow);
+  font-weight: 700;
+  padding: 0 16px 0 14px;
+  clip-path: polygon(6px 0, 100% 0, 100% 100%, 6px 100%, 0 50%);
+  user-select: none;
+  z-index: 1;
+}
+
+.status-location {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: stretch;
+  min-width: 96px;
+  box-sizing: border-box;
+  gap: 6px;
+  background-color: var(--yellow);
+  color: var(--background);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 0 12px 0 14px;
+  margin-left: -6px;
+  margin-right: -12px;
+  clip-path: polygon(6px 0, 100% 0, 100% 100%, 6px 100%, 0 50%);
+  user-select: none;
+  z-index: 2;
+}
+
+.status-location span {
+  color: var(--background);
+  font-weight: 700;
+}
+
+.status-location #nvim-percent {
+  display: inline-block;
+  min-width: 4ch;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.status-location #nvim-cursor {
+  display: inline-block;
+  min-width: 5ch;
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+/* Padding with matching negative margins grows the hit area to 24x24
+   (WCAG 2.5.8) without moving the statusline text. */
+.lang-link {
+  margin: -4px -7px;
+  padding: 4px 7px;
+  color: var(--color-muted);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.lang-link:hover {
+  color: var(--bright);
+}
+
+.lang-link.active {
+  color: var(--yellow);
+  font-weight: 700;
+}
+
+.lang-sep {
+  color: var(--color-border);
+}
+
+#nvim-cursor {
+  display: inline-block;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.status-mail {
+  margin-right: 14px;
+  color: var(--blue);
+  transition: color 0.15s ease;
+}
+
+.status-mail:hover {
+  color: var(--bright);
+}
+
+.status-filetype {
+  margin-right: 12px;
+  color: var(--muted);
+}
+
+/*
+ * Wide-screen scale: the UI is a fixed-density terminal designed around
+ * ~1920px. Beyond that, scale the whole window proportionally instead of
+ * stretching small text. Height is divided by the same factor so the zoomed
+ * window still fills exactly one viewport.
+ */
+@media (min-width: 2048px) {
+  :root {
+    --ui-scale: 1.125;
+  }
+}
+
+@media (min-width: 2400px) {
+  :root {
+    --ui-scale: 1.3;
+  }
+}
+
+@media (min-width: 3000px) {
+  :root {
+    --ui-scale: 1.6;
+  }
+}
+
+@media (min-width: 3600px) {
+  :root {
+    --ui-scale: 1.9;
+  }
+}
+
+@media (min-width: 2048px) {
+  .terminal-window {
+    zoom: var(--ui-scale);
+    height: calc(100dvh / var(--ui-scale));
+    min-height: calc(100dvh / var(--ui-scale));
   }
 }

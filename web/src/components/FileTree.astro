@@ -1,0 +1,106 @@
+---
+import { useTranslations, defaultLang, type Lang } from '../i18n/ui';
+import { getProjects } from '../lib/projects';
+import { getContact } from '../lib/contact';
+import TsIcon from '../assets/icons/typescript.svg';
+import GoIcon from '../assets/icons/go.svg';
+import MarkdownIcon from '../assets/icons/markdown.svg';
+import FolderOpenIcon from '../assets/icons/folder-open.svg';
+import PdfIcon from '../assets/icons/pdf.svg';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = defaultLang } = Astro.props;
+const t = useTranslations(lang);
+const projects = getProjects(lang);
+const resume = getContact(lang).resume;
+const extensionOf = (file: string) => file.split('.').pop() ?? '';
+---
+
+<nav class="file-tree" aria-label={t('tree.aria')}>
+  <p class="tree-root" aria-hidden="true">~/eliott</p>
+  <ul class="tree-list">
+    <li>
+      <a class="tree-node ext-md" href="#README.md" aria-current="page">
+        <span class="tree-icon icon-md" aria-hidden="true"
+          ><MarkdownIcon /></span
+        >
+        README.md
+      </a>
+    </li>
+    <li class="tree-dir">
+      <span class="tree-dir-name" aria-hidden="true"
+        ><span class="tree-chevron">▾</span><span class="tree-icon icon-dir"
+          ><FolderOpenIcon /></span
+        >projects/</span
+      >
+      <span class="tree-count" aria-hidden="true">{projects.length}</span>
+      <ul class="tree-list tree-children">
+        {
+          projects.map((project) => (
+            <li>
+              <a
+                class={`tree-node ext-${extensionOf(project.filename)}`}
+                href={`#projects/${project.filename}`}
+              >
+                <span
+                  class={`tree-icon icon-${extensionOf(project.filename)}`}
+                  aria-hidden="true"
+                >
+                  {extensionOf(project.filename) === 'go' ? (
+                    <GoIcon />
+                  ) : (
+                    <TsIcon />
+                  )}
+                </span>
+                {project.filename}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </li>
+    <li>
+      <a class="tree-node ext-md" href="#experience.md">
+        <span class="tree-icon icon-md" aria-hidden="true"
+          ><MarkdownIcon /></span
+        >
+        experience.md
+      </a>
+    </li>
+    <li>
+      <a class="tree-node ext-md" href="#skills.md">
+        <span class="tree-icon icon-md" aria-hidden="true"
+          ><MarkdownIcon /></span
+        >
+        skills.md
+      </a>
+    </li>
+    <li>
+      <a class="tree-node ext-md" href="#contact.md">
+        <span class="tree-icon icon-md" aria-hidden="true"
+          ><MarkdownIcon /></span
+        >
+        contact.md
+      </a>
+    </li>
+    <li>
+      <a
+        class="tree-node ext-pdf"
+        href={resume.path}
+        download={resume.filename}
+        hreflang={lang}
+        aria-label={t('tree.resume.aria')}
+        ><span class="tree-icon icon-pdf" aria-hidden="true"><PdfIcon /></span
+        >resume.pdf<span class="tree-meta" aria-hidden="true">↓</span></a
+      >
+    </li>
+  </ul>
+  <p class="tree-hint" aria-hidden="true">
+    <kbd>j/k</kbd>{' '}{t('tree.hint.move')} · <kbd>enter</kbd>{' '}{
+      t('tree.hint.open')
+    }<br /><kbd>/</kbd>{' '}{t('tree.hint.search')}
+  </p>
+</nav>

@@ -1,148 +1,29 @@
 ---
-import { useTranslations, defaultLang } from '../i18n/ui';
+import { useTranslations, defaultLang, type Lang } from '../i18n/ui';
 import TsIcon from '../assets/icons/typescript.svg';
 import GoIcon from '../assets/icons/go.svg';
 import PyIcon from '../assets/icons/python.svg';
 import { getProjects } from '../lib/projects';
+import { renderDiagram } from '../lib/diagram';
 
 interface Props {
-  lang?: 'en' | 'es';
-}
-
-interface Project {
-  id: string;
-  name: string;
-  url: string;
-  videoUrl?: string;
-  webUrl?: string;
-  filename?: string;
-  detail: string;
-  stack: string;
-  color: string;
-  techIcon?: string;
-  diagram?: string;
-  highlights?: string[];
+  lang?: Lang;
 }
 
 const { lang = defaultLang } = Astro.props;
 const t = useTranslations(lang);
+const projects = getProjects(lang);
 
-const projects: Project[] = getProjects(lang);
+const withDiagrams = projects.map((p, index) => ({
+  ...p,
+  index: `0${index + 1}`,
+  diagramSvg: p.diagram ? renderDiagram(p.diagram, `telescope-${p.id}`) : '',
+}));
 
-const VISIBLE_PROJECTS = 3;
-const visibleProjects = projects.slice(0, VISIBLE_PROJECTS);
-const hiddenCount = Math.max(0, projects.length - VISIBLE_PROJECTS);
-const firstHiddenProject = hiddenCount > 0 ? projects[VISIBLE_PROJECTS] : null;
-
-const moreText =
-  hiddenCount === 1
-    ? t('projects.more.singular')
-    : t('projects.more.plural').replace('{count}', String(hiddenCount));
-
-const moreAriaLabel = firstHiddenProject
-  ? t('projects.more.aria').replace('{name}', firstHiddenProject.name)
-  : '';
-
-const toSlug = (str: string) =>
-  str
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-+|-+$/g, '');
-
-const projectsDataJson = JSON.stringify(
-  projects.map((p, index) => ({
-    ...p,
-    index: `0${index + 1}`,
-    filename: p.filename || `${toSlug(p.name)}.${p.techIcon || 'ts'}`,
-  })),
-);
+// Escape `<` so the embedded SVG markup cannot close the JSON script tag.
+const projectsDataJson = JSON.stringify(withDiagrams).replace(/</g, '\\u003c');
+const first = withDiagrams[0];
 ---
-
-<section class="pane pane-projects" aria-labelledby="projects-title">
-  <div class="pane-heading">
-    <span class="pane-number">03</span>
-    <span id="projects-title">{t('nav.projects')}</span>
-    <span class="pane-mark">▾</span>
-  </div>
-
-  <div class="project-list">
-    {
-      visibleProjects.map((project, index) => (
-        <div
-          class={`project-row ${project.color}`}
-          data-open-telescope
-          data-project-id={project.id}
-          tabindex="0"
-          aria-haspopup="dialog"
-          aria-label={t('projects.row.aria').replace('{name}', project.name)}
-        >
-          <div class={`project-copy ${project.color}`}>
-            <div class="project-title-row">
-              <strong>{project.name}</strong>
-              {project.webUrl && (
-                <a
-                  class="project-tag-link"
-                  href={project.webUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={t('projects.web.aria').replace(
-                    '{name}',
-                    project.name,
-                  )}
-                >
-                  {t('projects.web.link')}
-                </a>
-              )}
-              {project.videoUrl && (
-                <a
-                  class="project-tag-link"
-                  href={project.videoUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={t('projects.video.aria').replace(
-                    '{name}',
-                    project.name,
-                  )}
-                >
-                  {t('projects.video.link')}
-                </a>
-              )}
-              <a
-                class="project-tag-link"
-                href={project.url}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {t('projects.github.link')}
-              </a>
-            </div>
-            <span class="project-detail">{project.detail}</span>
-            <small>{project.stack}</small>
-          </div>
-          <span class={`project-index ${project.color}`}>0{index + 1}</span>
-        </div>
-      ))
-    }
-  </div>
-
-  {
-    hiddenCount > 0 && (
-      <footer class="projects-footer">
-        <button
-          type="button"
-          class="projects-more-btn"
-          data-open-telescope
-          data-project-id={firstHiddenProject?.id}
-          aria-haspopup="dialog"
-          aria-controls="telescope-modal"
-          aria-label={moreAriaLabel}
-        >
-          {moreText}
-        </button>
-      </footer>
-    )
-  }
-</section>
 
 <!-- Neovim Telescope Floating Window Overlay -->
 <div
@@ -211,7 +92,6 @@ const projectsDataJson = JSON.stringify(
                   {p.techIcon === 'py' && <PyIcon />}
                 </span>
                 <span class="item-project-title">{p.name}</span>
-
               </li>
             ))
           }
@@ -270,19 +150,18 @@ const projectsDataJson = JSON.stringify(
             {projects[0].detail}
           </p>
 
-          <pre
+          <div
             id="preview-diagram"
             role="img"
-            aria-label={projects[0].diagram
+            aria-label={first.diagramSvg
               ? t('telescope.diagram.project.aria').replace(
                   '{name}',
-                  projects[0].name,
+                  first.name,
                 )
               : t('telescope.diagram.aria')}
-            class:list={[
-              'preview-diagram',
-              !projects[0].diagram && 'is-hidden',
-            ]}>{projects[0].diagram || ''}</pre>
+            class:list={['preview-diagram', !first.diagramSvg && 'is-hidden']}
+            set:html={first.diagramSvg}
+          />
 
           <div
             id="preview-highlights-list"

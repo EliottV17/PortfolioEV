@@ -1,0 +1,54 @@
+---
+import BranchIcon from '../assets/icons/branch.svg';
+import { useTranslations, defaultLang, type Lang } from '../i18n/ui';
+import { getContact } from '../lib/contact';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = defaultLang } = Astro.props;
+const t = useTranslations(lang);
+const { email } = getContact(lang);
+---
+
+<footer class="status-bar">
+  <span class="status-normal" id="status-mode-indicator">NORMAL</span>
+  <span class="status-branch">
+    <span class="branch-icon" aria-hidden="true"><BranchIcon /></span>
+    <span class="branch-name">main</span>
+  </span>
+  <span class="status-buffer" id="status-file">README.md</span>
+
+  <span class="status-right">
+    <a class="status-mail status-hide-mobile" href={`mailto:${email}`}
+      >{email}</a
+    >
+    <span class="status-filetype status-hide-mobile" id="status-filetype"
+      >markdown</span
+    >
+    <span class="status-lang">
+      <span
+        class="lang-switch"
+        role="navigation"
+        aria-label={t('status.lang.aria')}
+      >
+        <a
+          href="/"
+          class:list={['lang-link', { active: lang === 'en' }]}
+          aria-current={lang === 'en' ? 'page' : undefined}
+          data-lang-link>en</a
+        ><span class="lang-sep">/</span><a
+          href="/es/"
+          class:list={['lang-link', { active: lang === 'es' }]}
+          aria-current={lang === 'es' ? 'page' : undefined}
+          data-lang-link>es</a
+        >
+      </span>
+    </span>
+    <span class="status-location">
+      <span id="nvim-percent">Top</span>
+      <span id="nvim-cursor">1:0</span>
+    </span>
+  </span>
+</footer>

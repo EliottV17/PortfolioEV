@@ -1,0 +1,34 @@
+---
+import FileView from './FileView.astro';
+import { useTranslations, defaultLang, type Lang } from '../i18n/ui';
+import { getExperience } from '../lib/experience';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = defaultLang } = Astro.props;
+const t = useTranslations(lang);
+const experiences = getExperience(lang);
+---
+
+<FileView
+  path="experience.md"
+  filetype="markdown"
+  labelledby="experience-title"
+>
+  <h2 class="ln ln-title" id="experience-title">
+    <span class="md-icon" aria-hidden="true">1</span>
+    {t('view.experience.title')}
+  </h2>
+  {
+    experiences.map((experience, index) => (
+      <article class:list={['file-entry', { current: index === 0 }]}>
+        <div class="ln ln-blank" aria-hidden="true" />
+        <p class="ln ln-date">{experience.date}</p>
+        <h3 class="ln ln-role">{experience.role}</h3>
+        <p class="ln ln-text">{experience.description}</p>
+      </article>
+    ))
+  }
+</FileView>

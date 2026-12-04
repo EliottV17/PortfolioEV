@@ -1,15 +1,17 @@
 ---
+import '@fontsource-variable/jetbrains-mono/wght.css';
+import jetbrainsMonoLatin from '@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2?url';
 import '../styles/global.css';
-import BranchIcon from '../assets/icons/branch.svg';
-import PyIcon from '../assets/icons/python.svg';
-import TsIcon from '../assets/icons/typescript.svg';
-import AstroIcon from '../assets/icons/astro.svg';
-import About from '../components/About.astro';
-import Experience from '../components/Experience.astro';
-import Projects from '../components/Projects.astro';
-import Skills from '../components/Skills.astro';
-import Contact from '../components/Contact.astro';
+import FileTree from '../components/FileTree.astro';
+import Dashboard from '../components/Dashboard.astro';
+import ProjectView from '../components/ProjectView.astro';
+import ExperienceView from '../components/ExperienceView.astro';
+import SkillsView from '../components/SkillsView.astro';
+import ContactView from '../components/ContactView.astro';
+import StatusLine from '../components/StatusLine.astro';
+import Telescope from '../components/Telescope.astro';
 import { defaultLang, useTranslations } from '../i18n/ui';
+import { getProjects } from '../lib/projects';
 
 export function getStaticPaths() {
   return [{ params: { lang: undefined } }, { params: { lang: 'es' } }];
@@ -18,11 +20,19 @@ export function getStaticPaths() {
 const { lang } = Astro.params;
 const currentLang = lang === 'es' ? 'es' : defaultLang;
 const t = useTranslations(currentLang);
+const projects = getProjects(currentLang);
 ---
 
 <html lang={currentLang} class="dark" style="color-scheme: dark;">
   <head>
     <meta charset="UTF-8" />
+    <link
+      rel="preload"
+      href={jetbrainsMonoLatin}
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover"
@@ -34,64 +44,39 @@ const t = useTranslations(currentLang);
     <title>{t('page.title')}</title>
     <meta name="description" content={t('page.description')} />
     <meta name="generator" content={Astro.generator} />
+    <script is:inline>
+      document.documentElement.classList.add('js');
+    </script>
   </head>
   <body class="antialiased">
     <main class="terminal-shell">
       <div class="terminal-window">
-        <div class="workspace">
-          <About lang={currentLang} />
-          <Experience lang={currentLang} />
-          <Projects lang={currentLang} />
-          <Skills lang={currentLang} />
-          <Contact lang={currentLang} />
-        </div>
-        <footer class="status-bar">
-          <span class="status-normal" id="status-mode-indicator">NORMAL</span>
-          <span class="status-branch">
-            <span class="branch-icon" aria-hidden="true">
-              <BranchIcon />
-            </span>
-            <span class="branch-name">main</span>
-          </span>
-          <span class="status-buffer status-hide-mobile">
-            <AstroIcon />
-            index.astro
-          </span>
-
-          <span class="status-right">
-            <span class="status-encoding status-hide-mobile">
-              <PyIcon />
-              <span class="status-separator">|</span>
-              <TsIcon />
-            </span>
-
-            <span class="status-lang">
-              <span
-                class="lang-switch"
-                role="navigation"
-                aria-label="Language selector"
+        <div class="editor">
+          <FileTree lang={currentLang} />
+          <div class="buffer">
+            <p class="winbar" aria-hidden="true">
+              ~/eliott<span class="winbar-sep">›</span><b id="winbar-file"
+                >README.md</b
               >
-                <a
-                  href="/"
-                  class:list={['lang-link', { active: currentLang === 'en' }]}
-                  aria-current={currentLang === 'en' ? 'page' : undefined}>en</a
-                ><span class="lang-sep">/</span><a
-                  href="/es/"
-                  class:list={['lang-link', { active: currentLang === 'es' }]}
-                  aria-current={currentLang === 'es' ? 'page' : undefined}>es</a
-                >
-              </span>
-            </span>
-
-            <span class="status-location">
-              <span id="nvim-percent">0% </span>
-              <span id="nvim-cursor">0:0</span>
-            </span>
-          </span>
-        </footer>
+            </p>
+            <div class="buffer-body" id="buffer-body" tabindex="-1">
+              <Dashboard lang={currentLang} />
+              {
+                projects.map((project) => (
+                  <ProjectView lang={currentLang} project={project} />
+                ))
+              }
+              <ExperienceView lang={currentLang} />
+              <SkillsView lang={currentLang} />
+              <ContactView lang={currentLang} />
+            </div>
+          </div>
+        </div>
+        <StatusLine lang={currentLang} />
       </div>
     </main>
+    <Telescope lang={currentLang} />
   </body>
 </html>
 
-<script src="../scripts/status-bar.ts"></script>
+<script src="../scripts/editor.ts"></script>

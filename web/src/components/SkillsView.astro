@@ -1,0 +1,64 @@
+---
+import FileView from './FileView.astro';
+import { useTranslations, defaultLang, type Lang } from '../i18n/ui';
+import { getSkills } from '../lib/skills';
+import { buildSkillTrees } from '../lib/skills-tree';
+import { renderDiagram } from '../lib/diagram';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = defaultLang } = Astro.props;
+const t = useTranslations(lang);
+const skills = getSkills(lang);
+const trees = buildSkillTrees(skills).map((tree, index) => ({
+  ...tree,
+  svg: renderDiagram(tree.source, `skills-${lang}-${index}`, {
+    nodeSpacing: 14,
+    layerSpacing: 32,
+  }),
+}));
+---
+
+<FileView path="skills.md" filetype="markdown" labelledby="skills-title">
+  <h2 class="ln ln-title" id="skills-title">
+    <span class="md-icon" aria-hidden="true">1</span>
+    {t('view.skills.title')}
+  </h2>
+  <div class="ln ln-blank" aria-hidden="true"></div>
+  <p class="ln ln-prompt" aria-label={t('view.skills.listing.aria')}>
+    $ ls ~/skills
+  </p>
+  <div class="ln ln-blank" aria-hidden="true"></div>
+  <ul class="skill-rows">
+    {
+      skills.map((category) => (
+        <li class="ln skill-row">
+          <span class="skill-dir">{category.category.toLowerCase()}/</span>
+          <span class="skill-items">
+            {category.groups.flatMap((group) =>
+              group.items.map((item) => <span>{item}</span>),
+            )}
+          </span>
+        </li>
+      ))
+    }
+  </ul>
+
+  <Fragment slot="side">
+    <p class="side-bar" aria-hidden="true">skills.tree</p>
+    <div class="side-diagram skill-trees">
+      {
+        trees.map((tree) => (
+          <div
+            class="skill-tree"
+            role="img"
+            aria-label={`${tree.category}: ${tree.items.join(', ')}`}
+            set:html={tree.svg}
+          />
+        ))
+      }
+    </div>
+  </Fragment>
+</FileView>
