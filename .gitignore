@@ -27,3 +27,10 @@ pnpm-debug.log*
 
 # Local ODD feature logbooks (any depth)
 odd/
+
+# Impeccable design context: DESIGN.md sidecar and critique snapshots.
+# Re-included here because a global ignore excludes .impeccable/; the
+# hook cache and per-developer config stay local.
+!.impeccable/
+.impeccable/hook.cache.json
+.impeccable/config.local.json
