@@ -3,11 +3,13 @@ profile:
   content:
     en:
       eyebrow: "// hello, i'm"
-      role: "Software Engineer | Full Stack (Go & React)"
-      bio: "Software Engineer focused on Go and React. I build fast, reliable REST APIs with Go and Fiber on top of PostgreSQL, and modern, responsive interfaces with React, owning features end to end, from the database to the UI. TypeScript and Python round out my toolkit whenever a project calls for them."
+      role: "Full Stack Software Engineer · Go & React"
+      proof: "Now at Métrica"
+      bio: "I build REST APIs in Go and Fiber on PostgreSQL and the React interfaces that use them, owning features from the database to the UI."
       location: "⌁ Lima, Peru"
     es:
       eyebrow: "// hola, soy"
-      role: "Software Engineer | Full Stack (Go y React)"
-      bio: "Software Engineer enfocado en Go y React. Construyo APIs REST rápidas y confiables con Go y Fiber sobre PostgreSQL, e interfaces modernas y responsivas con React, llevando cada funcionalidad de punta a punta, desde la base de datos hasta la interfaz. TypeScript y Python complementan mi stack cuando el proyecto lo requiere."
+      role: "Software Engineer Full Stack · Go y React"
+      proof: "Hoy en Métrica"
+      bio: "Construyo APIs REST con Go y Fiber sobre PostgreSQL y las interfaces en React que las consumen, llevando cada funcionalidad de la base de datos a la interfaz."
       location: "⌁ Lima, Perú"

@@ -4,7 +4,7 @@ This directory is the source of truth for reusable portfolio information shared 
 
 ## Files
 
-- `about.yaml` — profile name and localized profile copy (eyebrow, role, bio, location, status).
+- `about.yaml` — profile name and localized profile copy (eyebrow, role, proof line, bio, location, status).
 - `contact.yaml` — reusable contact details: email, social accounts and URLs, localized contact copy/location/status, and resume paths/filenames.
 - `experience.yaml` — ordered professional experience entries with localized dates, roles, and descriptions.
 - `projects.yaml` — ordered project metadata and links, stacks, diagrams, and localized details/highlights.

@@ -1,0 +1,64 @@
+---
+import FileView from './FileView.astro';
+import { useTranslations, defaultLang, type Lang } from '../i18n/ui';
+import { getContact } from '../lib/contact';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = defaultLang } = Astro.props;
+const t = useTranslations(lang);
+const contact = getContact(lang);
+const withoutProtocol = (url: string) =>
+  url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
+---
+
+<FileView path="contact.md" filetype="markdown" labelledby="contact-title">
+  <h2 class="ln ln-title" id="contact-title">
+    <span class="md-icon" aria-hidden="true">1</span>
+    {t('view.contact.title')}
+  </h2>
+  <div class="ln ln-blank" aria-hidden="true"></div>
+  <p class="ln ln-text">{contact.copy}</p>
+  <div class="ln ln-blank" aria-hidden="true"></div>
+  <p class="ln kv">
+    <span class="kv-key">email</span>
+    <a class="kv-mail" href={`mailto:${contact.email}`}>{contact.email}</a>
+  </p>
+  <p class="ln kv">
+    <span class="kv-key">linkedin</span>
+    <a
+      href={contact.socials.linkedin.url}
+      target="_blank"
+      rel="noopener noreferrer"
+      >{withoutProtocol(contact.socials.linkedin.url)}</a
+    >
+  </p>
+  <p class="ln kv">
+    <span class="kv-key">github</span>
+    <a
+      href={contact.socials.github.url}
+      target="_blank"
+      rel="noopener noreferrer">{withoutProtocol(contact.socials.github.url)}</a
+    >
+  </p>
+  <p class="ln kv">
+    <span class="kv-key">location</span>
+    <span>{contact.location}</span>
+  </p>
+  <div class="ln ln-blank" aria-hidden="true"></div>
+  <p class="ln ln-prompt">$ ls ~/cv</p>
+  <p class="ln">
+    <a
+      class="cv-row"
+      href={contact.resume.path}
+      download={contact.resume.filename}
+      hreflang={lang}
+      title={t('contact.cvTitle')}
+    >
+      <span class="cv-file">{contact.resume.filename}</span>
+      <span class="cv-action">[{t('contact.cvDownload')}]</span>
+    </a>
+  </p>
+</FileView>

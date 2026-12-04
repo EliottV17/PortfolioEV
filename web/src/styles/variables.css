@@ -8,16 +8,19 @@
   --text-secondary: #a6a69c;
   --card: #181616;
   --border: #282727;
-  --muted: #625e5a;
+  --muted: #86817a; /* 5.2:1 on --background, 4.7:1 on --card (WCAG AA) */
   --accent: #658594;
   --red: #c4746e;
   --green: #8a9a7b;
   --blue: #8ba4b0;
   --yellow: #c4b28a;
+  --violet: #8992a7;
   --bright: #dcd7ba;
   --red-glow: #c4746e22;
   --hover-overlay: rgba(255, 255, 255, 0.05);
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-mono:
+    'JetBrains Mono Variable', ui-monospace, SFMono-Regular, Menlo, Monaco,
+    Consolas, monospace;
 }
 
 @theme inline {

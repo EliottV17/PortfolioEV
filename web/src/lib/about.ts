@@ -6,6 +6,8 @@ export type AboutLocale = 'en' | 'es';
 interface LocalizedProfile {
   eyebrow: string;
   role: string;
+  /** One-line evidence shown under the role (current company, strongest result). */
+  proof?: string;
   bio: string;
   location: string;
 }

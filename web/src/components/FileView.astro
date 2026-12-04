@@ -1,0 +1,34 @@
+---
+/**
+ * A buffer that renders like a file in the editor: a line-number gutter
+ * (one number per logical line, see `.ln` in components.css) and an
+ * optional vertical split on the right.
+ */
+interface Props {
+  path: string;
+  filetype: string;
+  labelledby: string;
+}
+
+const { path, filetype, labelledby } = Astro.props;
+// A conditional `slot="side"` still registers the slot, so check what it
+// actually renders before opening the split.
+const sideHtml = Astro.slots.has('side')
+  ? await Astro.slots.render('side')
+  : '';
+const hasSide = sideHtml.trim() !== '';
+---
+
+<section
+  class:list={['view', 'view-file', { 'has-side': hasSide }]}
+  data-path={path}
+  data-filetype={filetype}
+  aria-labelledby={labelledby}
+>
+  <div class="file-body">
+    <div class="lines">
+      <slot />
+    </div>
+  </div>
+  {hasSide && <aside class="file-side" set:html={sideHtml} />}
+</section>

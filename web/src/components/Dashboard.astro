@@ -1,0 +1,156 @@
+---
+import { useTranslations, defaultLang, type Lang } from '../i18n/ui';
+import { getAbout } from '../lib/about';
+import { getProjects } from '../lib/projects';
+import { getContact } from '../lib/contact';
+import { getExperience } from '../lib/experience';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = defaultLang } = Astro.props;
+const t = useTranslations(lang);
+const about = getAbout(lang);
+const contact = getContact(lang);
+const [firstName, ...surname] = about.name.split(' ');
+// Keep the cursor glued to the last word so it never wraps onto its own line.
+const roleWords = about.role.split(' ');
+const roleLastWord = roleWords.pop();
+const roleLead = roleWords.join(' ');
+
+const FEATURED_COUNT = 3;
+const featured = getProjects(lang).slice(0, FEATURED_COUNT);
+const companies = getExperience(lang)
+  .map((entry) => entry.role.split(' · ')[0])
+  .join(', ');
+
+const logo = String.raw`          _____                    _____
+         /\    \                  /\    \
+        /::\    \                /::\____\
+       /::::\    \              /:::/    /
+      /::::::\    \            /:::/    /
+     /:::/\:::\    \          /:::/    /
+    /:::/__\:::\    \        /:::/____/
+   /::::\   \:::\    \       |::|    |
+  /::::::\   \:::\    \      |::|    |     _____
+ /:::/\:::\   \:::\    \     |::|    |    /\    \
+/:::/__\:::\   \:::\____\    |::|    |   /::\____\
+\:::\   \:::\   \::/    /    |::|    |  /:::/    /
+ \:::\   \:::\   \/____/     |::|    | /:::/    /
+  \:::\   \:::\    \         |::|____|/:::/    /
+   \:::\   \:::\____\        |:::::::::::/    /
+    \:::\   \::/    /        \::::::::::/____/
+     \:::\   \/____/          ~~~~~~~~~~
+      \:::\    \
+       \:::\____\
+        \::/    /
+         \/____/`;
+---
+
+<section
+  class="view view-dashboard is-active"
+  data-path="README.md"
+  data-filetype="markdown"
+  aria-labelledby="dashboard-title"
+>
+  <div class="dashboard">
+    <div class="dashboard-inner">
+      <pre class="dashboard-logo" aria-hidden="true" set:text={logo} />
+      <h1 id="dashboard-title">{firstName} <em>{surname.join(' ')}</em></h1>
+      <p class="dashboard-role">
+        {roleLead}{' '}
+        <span class="nowrap"
+          >{roleLastWord}<span class="cursor" aria-hidden="true"></span></span
+        >
+      </p>
+      {about.proof && <p class="dashboard-proof">{about.proof}</p>}
+      <p class="dashboard-pitch">{about.bio}</p>
+
+      <div class="dashboard-group">
+        <h2 class="dashboard-label">{t('dash.featured')}</h2>
+        <ul class="dashboard-entries">
+          {
+            featured.map((project) => {
+              const key = project.name[0].toLowerCase();
+              return (
+                <li>
+                  <a
+                    class="dashboard-entry"
+                    href={`#projects/${project.filename}`}
+                    data-key={key}
+                    aria-keyshortcuts={key}
+                  >
+                    <span class="entry-name">{project.name}</span>
+                    <span class="entry-what">
+                      {project.stackItems.slice(0, 4).join(' · ')}
+                    </span>
+                    <kbd class="entry-key" aria-hidden="true">
+                      {key}
+                    </kbd>
+                  </a>
+                </li>
+              );
+            })
+          }
+        </ul>
+      </div>
+
+      <ul class="dashboard-group dashboard-entries">
+        <li>
+          <a
+            class="dashboard-entry entry-cta"
+            href={`mailto:${contact.email}`}
+            data-key="c"
+            aria-keyshortcuts="c"
+          >
+            <span class="entry-name">{t('dash.contact')}</span>
+            <span class="entry-what">{contact.email}</span>
+            <kbd class="entry-key" aria-hidden="true">c</kbd>
+          </a>
+        </li>
+        <li>
+          <a
+            class="dashboard-entry"
+            href={contact.resume.path}
+            download={contact.resume.filename}
+            hreflang={lang}
+            title={t('contact.cvTitle')}
+            data-key="r"
+            aria-keyshortcuts="r"
+          >
+            <span class="entry-name">{t('dash.resume')}</span>
+            <span class="entry-what">{t('dash.resumeMeta')}</span>
+            <kbd class="entry-key" aria-hidden="true">r</kbd>
+          </a>
+        </li>
+        <li>
+          <a
+            class="dashboard-entry"
+            href="#experience.md"
+            data-key="e"
+            aria-keyshortcuts="e"
+          >
+            <span class="entry-name">{t('dash.experience')}</span>
+            <span class="entry-what">{companies}</span>
+            <kbd class="entry-key" aria-hidden="true">e</kbd>
+          </a>
+        </li>
+      </ul>
+
+      <p class="dashboard-foot">
+        <span>{contact.location}</span>
+        <a
+          href={contact.socials.linkedin.url}
+          target="_blank"
+          rel="noopener noreferrer">{contact.socials.linkedin.name}</a
+        >
+        <a
+          href={contact.socials.github.url}
+          target="_blank"
+          rel="noopener noreferrer">{contact.socials.github.name}</a
+        >
+      </p>
+    </div>
+  </div>
+</section>

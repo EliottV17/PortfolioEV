@@ -1,0 +1,122 @@
+---
+import FileView from './FileView.astro';
+import { useTranslations, defaultLang, type Lang } from '../i18n/ui';
+import type { getProjects } from '../lib/projects';
+import { renderDiagram } from '../lib/diagram';
+
+interface Props {
+  lang?: Lang;
+  project: ReturnType<typeof getProjects>[number];
+}
+
+const { lang = defaultLang, project } = Astro.props;
+const t = useTranslations(lang);
+const titleId = `project-${project.id}-title`;
+const diagramSvg = project.diagram
+  ? renderDiagram(project.diagram, `project-${project.id}`)
+  : '';
+const filetype = project.filename.endsWith('.go') ? 'go' : 'typescript';
+const withName = (text: string) => text.replace('{name}', project.name);
+
+const highlights = (project.highlights ?? []).map((highlight) => {
+  const split = highlight.indexOf(':');
+  return split > 0
+    ? {
+        label: highlight.slice(0, split),
+        text: highlight.slice(split + 1).trim(),
+      }
+    : { label: '', text: highlight };
+});
+---
+
+<FileView
+  path={`projects/${project.filename}`}
+  filetype={filetype}
+  labelledby={titleId}
+>
+  <h2 class="ln ln-title" id={titleId}>
+    <span class="md-icon" aria-hidden="true">1</span>
+    {project.name}
+  </h2>
+  <p class="ln ln-lead">{project.detail}</p>
+  <div class="ln ln-blank" aria-hidden="true"></div>
+  <p class="ln file-links">
+    {
+      project.webUrl && (
+        <a
+          href={project.webUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={withName(t('project.web.aria'))}
+        >
+          {t('project.link.web')}
+        </a>
+      )
+    }
+    {
+      project.videoUrl && (
+        <a
+          href={project.videoUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={withName(t('project.video.aria'))}
+        >
+          {t('project.link.video')}
+        </a>
+      )
+    }
+    <a
+      href={project.url}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={withName(t('project.github.aria'))}
+    >
+      {t('project.link.github')}
+    </a>
+  </p>
+  {
+    highlights.length > 0 && (
+      <>
+        <div class="ln ln-blank" aria-hidden="true" />
+        <h3 class="ln ln-heading">
+          <span class="md-icon" aria-hidden="true">
+            2
+          </span>
+          {t('project.highlights')}
+        </h3>
+        <ul class="file-list">
+          {highlights.map((item) => (
+            <li class="ln">
+              {item.label && <b>{item.label}:</b>}
+              {item.text}
+            </li>
+          ))}
+        </ul>
+      </>
+    )
+  }
+  <div class="ln ln-blank" aria-hidden="true"></div>
+  <h3 class="ln ln-heading">
+    <span class="md-icon" aria-hidden="true">2</span>
+    {t('project.stack')}
+  </h3>
+  <p class="ln file-stack">
+    {project.stackItems.map((item) => <span>{item}</span>)}
+  </p>
+
+  {
+    diagramSvg && (
+      <Fragment slot="side">
+        <p class="side-bar" aria-hidden="true">
+          architecture.txt
+        </p>
+        <div
+          class="side-diagram"
+          role="img"
+          aria-label={withName(t('telescope.diagram.project.aria'))}
+          set:html={diagramSvg}
+        />
+      </Fragment>
+    )
+  }
+</FileView>

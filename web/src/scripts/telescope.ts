@@ -13,6 +13,7 @@ interface ProjectData {
   techIcon?: string;
   filename?: string;
   diagram?: string;
+  diagramSvg?: string;
   highlights?: string[];
 }
 
@@ -112,7 +113,7 @@ const initTelescope = () => {
         previewDetail.textContent = 'No details available for current search.';
       if (previewDiagram) {
         previewDiagram.style.display = 'none';
-        previewDiagram.textContent = '';
+        previewDiagram.innerHTML = '';
         previewDiagram.setAttribute('aria-label', t('telescope.diagram.aria'));
       }
       if (previewHighlights) {
@@ -167,16 +168,17 @@ const initTelescope = () => {
     if (previewDetail) previewDetail.textContent = proj.detail;
 
     if (previewDiagram) {
-      if (proj.diagram) {
+      if (proj.diagramSvg) {
         previewDiagram.style.display = 'block';
-        previewDiagram.textContent = proj.diagram;
+        // Build-time SVG rendered from content/projects.yaml (trusted).
+        previewDiagram.innerHTML = proj.diagramSvg;
         previewDiagram.setAttribute(
           'aria-label',
           t('telescope.diagram.project.aria').replace('{name}', proj.name),
         );
       } else {
         previewDiagram.style.display = 'none';
-        previewDiagram.textContent = '';
+        previewDiagram.innerHTML = '';
         previewDiagram.setAttribute('aria-label', t('telescope.diagram.aria'));
       }
     }
@@ -498,16 +500,23 @@ const initTelescope = () => {
       }
     }
 
-    // --- ENTER: Open repository ---
+    // --- ENTER: open the project in the main buffer ---
     if (e.key === 'Enter') {
+      if ((e.target as HTMLElement | null)?.closest('a')) return;
       const currentProj = projects.find(
         (p) => p.id === visibleProjectIds[activeIndex],
       );
-      if (currentProj && currentProj.url) {
+      if (currentProj?.filename) {
         e.preventDefault();
-        window.open(currentProj.url, '_blank', 'noopener,noreferrer');
+        closeModal();
+        window.location.hash = `#projects/${currentProj.filename}`;
       }
     }
+  });
+
+  // The editor opens the picker with `/` (see editor.ts).
+  window.addEventListener('telescope:open', () => {
+    if (!overlay.classList.contains('is-active')) openModal();
   });
 };
 

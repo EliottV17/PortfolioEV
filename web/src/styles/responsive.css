@@ -1,249 +1,211 @@
-@media (max-width: 1640px) {
-  .ascii-avatar {
-    font-size: 10px;
+/* Wide buffers: the architecture diagram moves into a vertical split. */
+@media (min-width: 1400px) {
+  /* Like a real :vsplit, each side scrolls on its own. */
+  .view-file.has-side {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(380px, 0.8fr);
+    height: 100%;
   }
-}
 
-@media (max-width: 1440px) {
-  .ascii-avatar {
-    font-size: 8px;
+  /* The skills listing is short; give the trees the wider side. */
+  .view-file.has-side[data-path='skills.md'] {
+    grid-template-columns: minmax(0, 1fr) minmax(380px, 1.15fr);
   }
-}
 
-@media (max-width: 1440px) {
-  html,
-  body {
-    height: auto;
-    min-height: 100%;
+  .view-file.has-side .file-body {
+    min-height: 0;
     overflow-y: auto;
-    overflow-x: hidden;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) transparent;
   }
 
-  .terminal-shell {
-    min-height: 100dvh;
-    height: auto;
-    align-items: flex-start;
+  .file-side {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    min-height: 0;
+    border-top: 0;
+    border-left: 1px solid var(--color-border);
   }
 
-  .terminal-window {
-    height: auto;
-    min-height: 100dvh;
-    overflow: visible;
+  /* Auto margins center the diagram without clipping its top when it is
+     taller than the pane (place-items: center would). */
+  .file-side .side-diagram {
+    display: grid;
+    min-height: 0;
+    overflow: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) transparent;
+  }
+}
+
+/* Short desktop windows: tighten the dashboard so it fits one screen. */
+@media (min-width: 900px) and (max-height: 920px) {
+  .dashboard {
+    padding-block: 20px;
   }
 
-  .workspace {
-    flex: none;
-    min-height: auto;
-    overflow: visible;
-    grid-template-columns: 1fr 1fr;
-    grid-template-rows: repeat(4, auto);
-    padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  .dashboard-logo {
+    margin-bottom: 18px;
+    font-size: 7px;
   }
 
-  .pane {
-    min-height: auto;
-    overflow: visible;
+  .dashboard-group,
+  .dashboard-group.dashboard-entries {
+    margin-top: 22px;
   }
 
-  .pane-experience {
-    display: block;
+  .dashboard-entry {
+    padding-block: 6px;
   }
 
-  .timeline {
-    flex: none;
-    min-height: auto;
-    overflow: visible;
+  .dashboard-foot {
+    margin-top: 22px;
+  }
+}
+
+/* Laptop heights (1366x768, 1280x720): the logo shrinks so the dashboard
+   still fits without scrolling. */
+@media (min-width: 900px) and (max-height: 800px) {
+  .dashboard {
+    padding-block: 14px;
   }
 
-  .ascii-avatar {
-    font-size: 6px;
+  .dashboard-logo {
+    margin-bottom: 12px;
+    font-size: 5px;
+  }
+}
+
+@media (max-width: 1100px) {
+  .editor {
+    grid-template-columns: 220px minmax(0, 1fr);
   }
 
-  .about-content {
-    gap: 16px;
-    padding: 24px 20px;
+  .tree-node {
+    padding-right: 12px;
+  }
+}
+
+/*
+ * Narrow screens: the explorer becomes a horizontal file strip above the
+ * buffer (like a tabline) and the buffer takes the full width.
+ */
+@media (max-width: 899px) {
+  .editor {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
   }
 
-  .about-content h1 {
-    font-size: clamp(32px, 4vw, 44px);
-  }
-
-  .pane-about {
-    grid-column: 1 / 3;
-    grid-row: 1;
-  }
-  .pane-experience {
-    grid-column: 1;
-    grid-row: 2;
-  }
-  .pane-projects {
-    grid-column: 2;
-    grid-row: 2;
-  }
-  .pane-skills {
-    grid-column: 1 / 3;
-    grid-row: 3;
+  .file-tree {
+    flex-direction: row;
+    padding: 0;
+    border-right: 0;
     border-bottom: 1px solid var(--color-border);
-  }
-  .pane-contact {
-    grid-column: 1 / 3;
-    grid-row: 4;
-    border-bottom: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    line-height: 38px;
   }
 
-  .about-content h1 br {
+  .tree-root,
+  .tree-hint,
+  .tree-dir-name,
+  .tree-count,
+  .winbar {
     display: none;
   }
 
-  .about-content h1 em {
-    margin-left: 14px;
+  .tree-list {
+    display: flex;
   }
 
-  .about-content > div:last-child {
-    flex: 1;
-    min-width: 0;
+  .tree-dir,
+  .tree-children {
+    display: contents;
   }
 
-  .bio {
-    max-width: 100%;
+  .tree-node,
+  .tree-children .tree-node {
+    padding: 0 14px;
   }
 
-  .about-meta {
-    margin-top: 12px;
+  .tree-children .tree-node::before {
+    content: none;
   }
 
-  .contact-grid {
-    display: grid;
-    grid-template-columns: 1.2fr 1fr 1.5fr;
-    gap: 1.75rem;
-    padding: 20px 22px;
+  .tree-node[aria-current='page'] {
+    box-shadow: inset 0 -2px 0 var(--yellow);
   }
 
-  .contact-primary {
-    border-bottom: 0;
-    border-right: 0;
+  .buffer {
+    grid-template-rows: minmax(0, 1fr);
   }
 
-  .contact-socials {
-    border-bottom: 0;
-    border-right: 0;
+  .dashboard {
+    place-items: start center;
+    padding: 28px 20px 40px;
   }
 
-  .status-bar {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    width: 100%;
-    height: auto;
-    min-height: calc(20px + env(safe-area-inset-bottom, 0px));
-    white-space: nowrap;
-    overflow: hidden;
-    padding: 0 12px;
-    padding-bottom: env(safe-area-inset-bottom, 0px);
-    box-sizing: border-box;
-    background: var(--surface-terminal);
-    border: none;
-    border-top: none;
-    z-index: 10002;
+  /* The logo is decoration; on phones Contact and Résumé need the space to
+     land in the first screen. */
+  .dashboard-logo {
+    display: none;
+  }
+
+  .dashboard-role {
+    font-size: 14px;
+  }
+
+  .dashboard-entry {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 2px 12px;
+    margin: 0 -10px;
+    padding: 10px;
+  }
+
+  .entry-what {
+    grid-row: 2;
+    grid-column: 1 / -1;
+  }
+
+  .file-body {
+    padding: 16px 16px 40px 0;
+  }
+
+  .lines {
+    padding-left: 40px;
+    font-size: 13px;
+  }
+
+  .ln::before {
+    left: -40px;
+    width: 28px;
+    font-size: 12px;
+  }
+
+  .ln-title {
+    font-size: 20px;
+  }
+
+  .side-diagram {
+    padding: 20px 16px 32px;
+  }
+}
+
+@media (max-width: 560px) {
+  .skill-row,
+  .kv {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .entry-key,
+  .tree-hint {
+    display: none;
   }
 }
 
 @media (max-width: 640px) {
-  .terminal-shell,
-  .terminal-window {
-    display: block;
-    height: auto;
-    min-height: 100dvh;
-    border-radius: 0;
-    border: none;
-  }
-
-  .workspace {
-    display: flex;
-    flex-direction: column;
-    padding-bottom: calc(32px + env(safe-area-inset-bottom, 0px));
-  }
-
-  .pane {
-    width: 100%;
-    border-right: 0;
-    flex-shrink: 0;
-    height: auto;
-  }
-
-  .about-content {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    gap: 20px;
-    padding: 24px 16px;
-  }
-
-  .ascii-avatar {
-    font-size: 5px;
-    margin: 0;
-  }
-
-  .about-content h1 {
-    font-size: 32px;
-  }
-
-  .about-content h1 br {
-    display: block;
-  }
-
-  .about-content h1 em {
-    margin-left: 0;
-  }
-
-  .about-meta {
-    justify-content: center;
-    padding: 0 16px 20px;
-  }
-
-  .timeline {
-    padding: 16px;
-  }
-
-  .contact-grid {
-    display: flex;
-    flex-direction: column;
-    gap: 1.75rem;
-    padding: 16px;
-  }
-
-  .contact-primary,
-  .contact-socials {
-    border-right: 0;
-    border-bottom: 0;
-  }
-
-  .pane-skills {
-    min-height: 0;
-  }
-
-  .skill-categories {
-    flex: none;
-    overflow: visible;
-    padding: 4px 16px 16px;
-  }
-
-  .skill-category {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 3px;
-    padding: 8px 0;
-  }
-
-  .skills-prompt {
-    padding: 14px 16px 6px;
-  }
-
-  .pane-contact {
-    border-bottom: 0;
-  }
-
   .status-hide-mobile {
     display: none !important;
   }
@@ -253,6 +215,8 @@
   }
 
   .status-bar {
+    height: auto;
+    min-height: calc(20px + env(safe-area-inset-bottom, 0px));
     padding: 0 10px;
     padding-bottom: env(safe-area-inset-bottom, 0px);
   }
@@ -292,42 +256,5 @@
     padding-left: 10px;
     padding-right: 8px;
     gap: 4px;
-  }
-}
-
-.pane.is-scroll-active {
-  z-index: 2;
-  box-shadow:
-    inset 0 0 0 1px rgba(196, 178, 138, 0.35),
-    inset 0 0 8px rgba(196, 178, 138, 0.03);
-}
-
-.pane.is-scroll-active .pane-heading span:nth-child(2) {
-  color: var(--yellow);
-  text-shadow: 0 0 4px rgba(196, 178, 138, 0.25);
-}
-
-.pane.is-scroll-active .pane-mark {
-  color: var(--bright);
-}
-
-@media (hover: hover) {
-  .pane:hover,
-  .pane:focus-within {
-    z-index: 2;
-    box-shadow:
-      inset 0 0 0 1px rgba(196, 178, 138, 0.35),
-      inset 0 0 8px rgba(196, 178, 138, 0.03);
-  }
-
-  .pane:hover .pane-heading span:nth-child(2),
-  .pane:focus-within .pane-heading span:nth-child(2) {
-    color: var(--yellow);
-    text-shadow: 0 0 4px rgba(196, 178, 138, 0.25);
-  }
-
-  .pane:hover .pane-mark,
-  .pane:focus-within .pane-mark {
-    color: var(--bright);
   }
 }
