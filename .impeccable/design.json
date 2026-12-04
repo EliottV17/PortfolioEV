@@ -1,0 +1,456 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-04T01:57:29.462494+00:00",
+  "title": "Design System: Eliott Velarde — Portfolio",
+  "extensions": {
+    "colorMeta": {
+      "ink-black": {
+        "role": "neutral",
+        "displayName": "Ink Black",
+        "canonical": "#090808",
+        "tonalRamp": [
+          "#282525",
+          "#454040",
+          "#635a5a",
+          "#817373",
+          "#9e9494",
+          "#b8b2b2",
+          "#d5d2d2",
+          "#f3f2f2"
+        ]
+      },
+      "terminal-black": {
+        "role": "neutral",
+        "displayName": "Terminal Black",
+        "canonical": "#0d0c0c",
+        "tonalRamp": [
+          "#272525",
+          "#444040",
+          "#625b5b",
+          "#7f7676",
+          "#9d9595",
+          "#b7b3b3",
+          "#d5d3d3",
+          "#f2f2f2"
+        ]
+      },
+      "pane-charcoal": {
+        "role": "neutral",
+        "displayName": "Pane Charcoal",
+        "canonical": "#181616",
+        "tonalRamp": [
+          "#272525",
+          "#444040",
+          "#625b5b",
+          "#807575",
+          "#9d9595",
+          "#b7b3b3",
+          "#d5d3d3",
+          "#f3f2f2"
+        ]
+      },
+      "rule-gray": {
+        "role": "neutral",
+        "displayName": "Rule Gray",
+        "canonical": "#282727",
+        "tonalRamp": [
+          "#272626",
+          "#434242",
+          "#5f5d5d",
+          "#7c7979",
+          "#9a9898",
+          "#b6b4b4",
+          "#d4d3d3",
+          "#f2f2f2"
+        ]
+      },
+      "gutter-gray": {
+        "role": "neutral",
+        "displayName": "Gutter Gray",
+        "canonical": "#3a3836",
+        "tonalRamp": [
+          "#272625",
+          "#444241",
+          "#615e5c",
+          "#7f7a76",
+          "#9c9996",
+          "#b7b5b3",
+          "#d5d4d3",
+          "#f2f2f2"
+        ]
+      },
+      "ash-muted": {
+        "role": "neutral",
+        "displayName": "Ash Muted",
+        "canonical": "#86817a",
+        "tonalRamp": [
+          "#272625",
+          "#454340",
+          "#625f5b",
+          "#807b75",
+          "#9d9a95",
+          "#b8b5b2",
+          "#d5d4d2",
+          "#f3f2f2"
+        ]
+      },
+      "parchment-gray": {
+        "role": "neutral",
+        "displayName": "Parchment Gray",
+        "canonical": "#a6a69c",
+        "tonalRamp": [
+          "#272725",
+          "#454540",
+          "#63635a",
+          "#818174",
+          "#9e9e94",
+          "#b8b8b2",
+          "#d5d5d2",
+          "#f3f3f2"
+        ]
+      },
+      "fog-white": {
+        "role": "neutral",
+        "displayName": "Fog White",
+        "canonical": "#c5c9c5",
+        "tonalRamp": [
+          "#252725",
+          "#414441",
+          "#5c615c",
+          "#767f76",
+          "#969c96",
+          "#b3b7b3",
+          "#d3d5d3",
+          "#f2f2f2"
+        ]
+      },
+      "old-paper": {
+        "role": "neutral",
+        "displayName": "Old Paper",
+        "canonical": "#dcd7ba",
+        "tonalRamp": [
+          "#2e2b1f",
+          "#524d33",
+          "#787144",
+          "#a19653",
+          "#b6ae7c",
+          "#c7c2a3",
+          "#dcdacb",
+          "#f4f4f0"
+        ]
+      },
+      "dragon-red": {
+        "role": "secondary",
+        "displayName": "Dragon Red",
+        "canonical": "#c4746e",
+        "tonalRamp": [
+          "#301e1d",
+          "#56312e",
+          "#80413d",
+          "#ad4f48",
+          "#bf7873",
+          "#cca19e",
+          "#dfcac9",
+          "#f5f0f0"
+        ]
+      },
+      "wave-blue": {
+        "role": "secondary",
+        "displayName": "Wave Blue",
+        "canonical": "#8ba4b0",
+        "tonalRamp": [
+          "#22282a",
+          "#39454b",
+          "#4f646d",
+          "#648291",
+          "#889faa",
+          "#abb9c0",
+          "#cfd5d9",
+          "#f1f3f3"
+        ]
+      },
+      "deep-teal": {
+        "role": "secondary",
+        "displayName": "Deep Teal",
+        "canonical": "#658594",
+        "tonalRamp": [
+          "#22282a",
+          "#39464b",
+          "#4f646d",
+          "#648391",
+          "#889faa",
+          "#abb9bf",
+          "#cfd5d9",
+          "#f1f3f3"
+        ]
+      },
+      "selection-indigo": {
+        "role": "neutral",
+        "displayName": "Selection Indigo",
+        "canonical": "#2d4f67",
+        "tonalRamp": [
+          "#1e282f",
+          "#304555",
+          "#3f647e",
+          "#4c82a9",
+          "#769fbc",
+          "#9fb9cb",
+          "#c9d5de",
+          "#f0f3f5"
+        ]
+      },
+      "moss-green": {
+        "role": "tertiary",
+        "displayName": "Moss Green",
+        "canonical": "#8a9a7b",
+        "tonalRamp": [
+          "#262923",
+          "#42493c",
+          "#5e6954",
+          "#7a8a6b",
+          "#99a58d",
+          "#b5bcae",
+          "#d4d7d0",
+          "#f2f3f1"
+        ]
+      },
+      "autumn-gold": {
+        "role": "primary",
+        "displayName": "Autumn Gold",
+        "canonical": "#c4b28a",
+        "tonalRamp": [
+          "#2e291f",
+          "#524833",
+          "#796844",
+          "#a28953",
+          "#b7a47b",
+          "#c7bca3",
+          "#dcd7cb",
+          "#f4f3f0"
+        ]
+      },
+      "dusk-violet": {
+        "role": "tertiary",
+        "displayName": "Dusk Violet",
+        "canonical": "#8992a7",
+        "tonalRamp": [
+          "#232529",
+          "#3b4049",
+          "#535a6a",
+          "#69738c",
+          "#8c94a6",
+          "#adb2bd",
+          "#d0d2d7",
+          "#f1f2f3"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Dashboard name only."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "h1 title of each file, gold band."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Dashboard role line with cursor."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "File content beside the line-number gutter; h2 keeps this size."
+      },
+      "tree": {
+        "displayName": "Tree",
+        "purpose": "File explorer entries."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Winbar, section labels, side-panel titles."
+      },
+      "micro": {
+        "displayName": "Micro",
+        "purpose": "Statusline segments, tabular numerals."
+      }
+    },
+    "shadows": [
+      {
+        "name": "active-file-rule",
+        "value": "inset 2px 0 0 #c4b28a",
+        "purpose": "Open file in the tree (inset 0 -2px 0 on mobile)."
+      },
+      {
+        "name": "focus-ring",
+        "value": "inset 0 0 0 1px #658594",
+        "purpose": "Focused dashboard entries."
+      },
+      {
+        "name": "hover-glow",
+        "value": "text-shadow: 0 0 8px rgba(220, 215, 186, 0.3)",
+        "purpose": "Telescope preview links on hover."
+      }
+    ],
+    "motion": [
+      {
+        "name": "entry-hover",
+        "value": "background-color 120ms ease",
+        "purpose": "Dashboard entry hover."
+      },
+      {
+        "name": "cursor-blink",
+        "value": "steps(1) blink, disabled under prefers-reduced-motion",
+        "purpose": "Block cursor after the role."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "mobile",
+        "value": "899px"
+      },
+      {
+        "name": "tree-narrow",
+        "value": "1100px"
+      },
+      {
+        "name": "vsplit",
+        "value": "1400px"
+      },
+      {
+        "name": "zoom-1",
+        "value": "2048px"
+      },
+      {
+        "name": "zoom-2",
+        "value": "2400px"
+      },
+      {
+        "name": "zoom-3",
+        "value": "3000px"
+      },
+      {
+        "name": "zoom-4",
+        "value": "3600px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "File Tree Node",
+      "kind": "nav",
+      "refersTo": "tree-node",
+      "description": "Neo-tree entry; the open file gets a charcoal fill and a gold inset rule.",
+      "html": "<ul class=\"ds-tree\"><li><a class=\"ds-tree-node\" href=\"#\"><span class=\"ds-tree-icon\">●</span>README.md</a></li><li><a class=\"ds-tree-node ds-go\" href=\"#\" aria-current=\"page\"><span class=\"ds-tree-icon\">●</span>sentinel.go</a></li><li><a class=\"ds-tree-node ds-ts\" href=\"#\"><span class=\"ds-tree-icon\">●</span>tenant-inbox.ts</a></li></ul>",
+      "css": ".ds-tree{list-style:none;margin:0;padding:8px 0;width:280px;background:#090808;font-family:var(--font-mono);font-size:13px;line-height:26px} .ds-tree-node{display:flex;gap:8px;align-items:center;padding:0 16px 0 32px;color:#a6a69c;text-decoration:none} .ds-tree-node:hover{background:rgba(255,255,255,.05);color:#dcd7ba} .ds-tree-node:focus-visible{outline:1px solid #658594;outline-offset:-1px} .ds-tree-node[aria-current=page]{background:#181616;color:#dcd7ba;box-shadow:inset 2px 0 0 #c4b28a} .ds-go{color:#8ba4b0} .ds-ts{color:#658594} .ds-tree-icon{width:16px;font-size:9px;color:inherit}"
+    },
+    {
+      "name": "Dashboard Entry",
+      "kind": "button",
+      "refersTo": "dashboard-entry",
+      "description": "Keyboard entry on the README dashboard: name, meta, shortcut key.",
+      "html": "<a class=\"ds-entry\" href=\"#\"><span class=\"ds-entry-name\">Sentinel</span><span class=\"ds-entry-what\">Go · Fiber · PostgreSQL</span><kbd class=\"ds-entry-key\">s</kbd></a>",
+      "css": ".ds-entry{display:grid;grid-template-columns:15ch 1fr auto;gap:16px;align-items:baseline;padding:8px 12px;border-radius:3px;font-family:var(--font-mono);font-size:14px;text-decoration:none;transition:background-color 120ms ease} .ds-entry:hover{background:#181616} .ds-entry:focus-visible{outline:none;background:#181616;box-shadow:inset 0 0 0 1px #658594} .ds-entry-name{color:#dcd7ba;font-weight:600} .ds-entry-what{color:#a6a69c} .ds-entry-key{color:#c4b28a;font-family:inherit;font-size:13px}"
+    },
+    {
+      "name": "Contact Entry (CTA)",
+      "kind": "button",
+      "refersTo": "dashboard-cta-name",
+      "description": "The only filled entry: its name sits on a gold block.",
+      "html": "<a class=\"ds-cta\" href=\"#\"><span class=\"ds-cta-name\">Contact</span><span class=\"ds-cta-what\">contact@example.com</span><kbd class=\"ds-cta-key\">c</kbd></a>",
+      "css": ".ds-cta{display:grid;grid-template-columns:15ch 1fr auto;gap:16px;align-items:baseline;padding:8px 12px;border-radius:3px;font-family:var(--font-mono);font-size:14px;text-decoration:none;transition:background-color 120ms ease} .ds-cta:hover{background:#181616} .ds-cta:focus-visible{outline:none;box-shadow:inset 0 0 0 1px #658594} .ds-cta-name{justify-self:start;margin-left:-8px;padding:1px 8px;background:#c4b28a;color:#090808;font-weight:600} .ds-cta-what{color:#8ba4b0} .ds-cta-key{color:#c4b28a;font-family:inherit;font-size:13px}"
+    },
+    {
+      "name": "Markdown Headings",
+      "kind": "custom",
+      "refersTo": "heading-h1",
+      "description": "render-markdown.nvim headings: level icon, bold accent text, 13% band.",
+      "html": "<div class=\"ds-md\"><h1 class=\"ds-h ds-h1\"><span class=\"ds-md-icon\">1</span>sentinel.go</h1><h2 class=\"ds-h ds-h2\"><span class=\"ds-md-icon\">2</span>highlights</h2><p class=\"ds-p\">Worker pool with bounded concurrency.</p></div>",
+      "css": ".ds-md{font-family:var(--font-mono);font-size:13.5px;line-height:24px;color:#a6a69c} .ds-h{--h:#c4746e;margin:0;padding-inline:1ch;background:color-mix(in srgb,var(--h) 13%,transparent);color:var(--h);font-weight:700;font-size:inherit} .ds-h1{--h:#c4b28a;font-size:22px;line-height:48px;letter-spacing:-.02em} .ds-md-icon{display:inline-grid;place-items:center;min-width:18px;height:16px;margin-right:1ch;padding:0 3px;border:1px solid currentColor;border-radius:3px;font-size:11px;line-height:1;vertical-align:1px} .ds-h1 .ds-md-icon{min-width:22px;height:20px;font-size:13px;vertical-align:3px} .ds-p{margin:0}"
+    },
+    {
+      "name": "Statusline",
+      "kind": "nav",
+      "refersTo": "status-mode-normal",
+      "description": "Neovim statusline with powerline chevrons; NORMAL turns green INSERT while Telescope is open.",
+      "html": "<div class=\"ds-status\"><span class=\"ds-mode\">NORMAL</span><span class=\"ds-buf\">README.md</span><span class=\"ds-spacer\"></span><span class=\"ds-loc\">Top 1:1</span></div>",
+      "css": ".ds-status{display:flex;align-items:center;height:20px;background:#0d0c0c;color:#86817a;font-family:var(--font-mono);font-size:10px;line-height:20px;white-space:nowrap} .ds-mode{padding:0 14px 0 10px;background:#c4b28a;color:#090808;font-size:11px;font-weight:900;clip-path:polygon(0 0,calc(100% - 6px) 0,100% 50%,calc(100% - 6px) 100%,0 100%)} .ds-mode:hover{background:#8a9a7b} .ds-buf{padding:0 10px} .ds-spacer{flex:1} .ds-loc{padding:0 10px 0 14px;background:#c4b28a;color:#090808;font-size:11px;font-weight:700;font-variant-numeric:tabular-nums;clip-path:polygon(6px 0,100% 0,100% 100%,6px 100%,0 50%)}"
+    },
+    {
+      "name": "Telescope Search",
+      "kind": "input",
+      "refersTo": "telescope-panel",
+      "description": "Picker panel with floating title, > prompt and selectable rows.",
+      "html": "<div class=\"ds-tel\"><span class=\"ds-tel-title\">Find Projects</span><label class=\"ds-tel-row\"><span class=\"ds-tel-prompt\">&gt;</span><input class=\"ds-tel-input\" placeholder=\"Search projects…\"></label><div class=\"ds-tel-item is-selected\">sentinel.go</div><div class=\"ds-tel-item\">tenant-inbox.ts</div></div>",
+      "css": ".ds-tel{position:relative;width:320px;padding:14px 0 6px;border:1px solid #282727;border-radius:4px;background:#0d0c0c;font-family:var(--font-mono);font-size:13px;color:#c5c9c5} .ds-tel-title{position:absolute;top:-7px;left:12px;padding:0 6px;background:#0d0c0c;color:#86817a;font-size:11px;line-height:1} .ds-tel-row{display:flex;gap:8px;padding:4px 12px 8px;border-bottom:1px solid #282727} .ds-tel-prompt{color:#c4746e} .ds-tel-input{flex:1;border:0;background:transparent;color:#dcd7ba;font:inherit;outline:none} .ds-tel-input::placeholder{color:#86817a} .ds-tel-input:focus-visible{caret-color:#c4b28a} .ds-tel-item{padding:3px 12px} .ds-tel-item:hover{background:rgba(255,255,255,.03)} .ds-tel-item.is-selected{background:rgba(255,255,255,.06);color:#dcd7ba}"
+    },
+    {
+      "name": "Bracket Link",
+      "kind": "chip",
+      "refersTo": "",
+      "description": "File link: blue text inside muted brackets.",
+      "html": "<a class=\"ds-link\" href=\"#\">GitHub</a>",
+      "css": ".ds-link{font-family:var(--font-mono);font-size:13.5px;color:#8ba4b0;text-decoration:none} .ds-link::before{content:'[ ';color:#86817a} .ds-link::after{content:' ↗ ]';color:#86817a} .ds-link:hover{color:#dcd7ba} .ds-link:focus-visible{outline:1px solid #658594;outline-offset:3px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Working Editor",
+    "overview": "The portfolio is Eliott's own Neovim session, opened for the visitor. A neo-tree file explorer runs down the left; one buffer fills the rest and shows a single file at a time, chosen by the URL hash (`#projects/sentinel.go`). The landing buffer is a README dashboard with the name, role, a short pitch, featured projects, and contact. Every other section is a file: `experience.md`, `skills.md`, `contact.md`, a `.go` or `.ts` file per project. A statusline runs along the bottom and Telescope opens as a project picker. The visitor is not looking at a website dressed as a terminal. They are sitting in a working editor, and the content reads like files in it.\n\nThe tone is sober and precise. It is dense like a real editor, with JetBrains Mono at editor sizes, a line-number gutter, hairline dividers, and many facts visible at once. It stays calm because the dark Kanagawa Dragon palette keeps its accents low in contrast with each other, and color only marks meaning. The polish is in the details, not in effects:\n\n- Markdown headings rendered the way render-markdown.nvim does, with a boxed level icon and a tinted band.\n- File-type icons in the tree.\n- A blinking block cursor.\n- Architecture and skill diagrams drawn in the editor's own palette.\n- A mode that switches from NORMAL to INSERT while the picker is open.\n\nRejected outright:\n\n- The generic template look: a hero with equal cards, gradients, glassmorphism.\n- Exaggerated retro cosplay: neon green on black, scanlines, CRT effects.\n- Any typeface that is not monospace.\n- Any color outside the Kanagawa palette.",
+    "keyCharacteristics": [
+      "An editor layout: a 280px file tree beside one buffer, with a 30px winbar on top and a 20px statusline below, filling the viewport on desktop.",
+      "Monospace everywhere (JetBrains Mono), at editor-scale sizes from 10px to 22px, with a single large display name on the dashboard.",
+      "Color as syntax: each accent has a job, like token colors in a theme.",
+      "Neovim chrome is functional: the tree, the winbar, the statusline, keyboard shortcuts and the picker all reflect real state.",
+      "Flat surfaces, divided by 1px lines and tonal steps rather than shadows."
+    ],
+    "rules": [
+      {
+        "name": "The Syntax Rule",
+        "body": "Every accent means one thing, the way a token color does in a theme:\n\n- gold: editor state and the primary action\n- red: headings, dates and folders\n- blue: identity, links and Go\n- green: shell and proof\n\nNever use an accent just for decoration.",
+        "section": "colors"
+      },
+      {
+        "name": "The Kanagawa-Only Rule",
+        "body": "No color outside this palette. Translucent overlays derive from white at low alpha (3–6% for hover and selection). Heading bands mix their own accent at 13% over transparent.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Family Rule",
+        "body": "Monospace only. A proportional face anywhere breaks the editor illusion.",
+        "section": "typography"
+      },
+      {
+        "name": "The Lowercase Chrome Rule",
+        "body": "Editor chrome (file names, the tree root, prompts, category folders with a trailing `/`, side-panel titles like `skills.tree`) is lowercase, like file and buffer names. Content (names, roles, sentences) keeps normal case.",
+        "section": "typography"
+      },
+      {
+        "name": "The Terminal Size Rule",
+        "body": "Inside a file, only the h1 title grows. Lower headings keep the body size and show their level through the icon, weight, color and band, never through size.",
+        "section": "typography"
+      },
+      {
+        "name": "The Rule-Line Rule",
+        "body": "Separate with 1px lines in rule gray and with tonal steps. Shadows never separate panes or cards.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** keep every text element in JetBrains Mono, sized between 10px and 22px, except the dashboard name.",
+      "**Do** assign accents by meaning (The Syntax Rule): gold for editor state and the primary action, red for headings, dates and folders, blue for identity and links, green for shell and proof.",
+      "**Do** present new sections as files in the tree, with a file name, a type icon, and a numbered body.",
+      "**Do** separate regions with 1px rule-gray lines and tonal steps, not shadows or cards.",
+      "**Do** keep content text at 4.5:1 or above; only line numbers may sit below it.",
+      "**Do** make Neovim chrome reflect real state: open file, mode, cursor, scroll percent, and working keyboard shortcuts.",
+      "**Do** draw diagrams from Mermaid in the palette's CSS variables, never as raster images."
+    ],
+    "donts": [
+      "**Don't** use the generic template look: hero sections with equal cards, gradients, or glassmorphism.",
+      "**Don't** drift into retro cosplay: neon green on black, scanlines, CRT glow, or Matrix effects.",
+      "**Don't** introduce a proportional typeface anywhere.",
+      "**Don't** use colors outside the Kanagawa Dragon palette, including saturated accents.",
+      "**Don't** enlarge h2 and lower headings; they keep the body size (The Terminal Size Rule).",
+      "**Don't** round the editor regions or add drop shadows to them; only small inline objects and Telescope panels have a radius."
+    ]
+  }
+}

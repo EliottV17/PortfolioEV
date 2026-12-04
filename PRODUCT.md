@@ -22,7 +22,7 @@ A Go-first full-stack engineer who owns features end to end, from REST APIs on G
 
 ## Operating Context
 
-- Single-page site with five sections: About, Experience, Projects, Skills, Contact.
+- Single-page site presented as a Neovim editor: a README dashboard is the landing view, and each section is a file in the explorer (`experience.md`, `skills.md`, `contact.md`, one file per project) opened through the URL hash.
 - Served at `/` (English) and `/es` (Spanish); both languages must carry the same facts.
 - Recruiters typically use desktop browsers at common laptop and monitor widths; the site must also work on mobile.
 - Downloadable résumés per language (`web/public/`), referenced from `content/contact.yaml`.
@@ -31,7 +31,7 @@ A Go-first full-stack engineer who owns features end to end, from REST APIs on G
 
 - Static Astro site, TypeScript, Tailwind CSS v4, framework-free client scripts; Bun as package manager.
 - Portfolio facts live in `content/*.yaml`; interface copy lives in `web/src/i18n/ui.ts`.
-- Project picker ("telescope") lists all projects with details, highlights, stacks, and diagrams.
+- Project picker ("telescope") lists all projects with details, highlights, stacks, and architecture diagrams (Mermaid, rendered at build time).
 - The future TUI and SSH experiences are no longer a goal (user decision, 2026-12-02). The `content/` separation still exists in the repo; whether to keep or simplify it is undecided.
 
 ## Brand Commitments
